@@ -1,45 +1,63 @@
 # CUDA-Based Image Processing
 
 ## Project Overview
-This project focuses on GPU-accelerated image processing using NVIDIA CUDA. It demonstrates how parallel computing can improve the performance of image-processing operations compared to traditional CPU execution.
+This project demonstrates GPU-accelerated image processing using CUDA C++. It implements image processing operations using parallel computing and compares CPU and GPU execution performance.
 
 ## Objectives
-- Implement image-processing operations using CUDA.
-- Perform parallel processing of image pixels on the GPU.
-- Compare CPU and GPU execution times.
-- Analyze the performance improvement achieved through GPU acceleration.
-
-## Image Processing Operations
-1. Grayscale Conversion
-2. Gaussian Blur
-3. Sobel Edge Detection
-4. Brightness Adjustment
-5. Image Sharpening
+- Perform grayscale conversion using CUDA.
+- Apply Gaussian blur to an image.
+- Detect edges using the Sobel operator.
+- Compare CPU and GPU processing performance.
 
 ## Technologies Used
-- C++
-- NVIDIA CUDA
+- CUDA C++
+- Python
 - OpenCV
-- Google Colab
-- GitHub
+- Google Colab with GPU support
 
 ## Project Structure
 ```text
 CUDA-Image-Processing/
-├── README.md
 ├── src/
+│   ├── grayscale.cu
+│   ├── gaussian_blur.cu
+│   ├── sobel.cu
+│   └── performance.cu
 ├── dataset/
+│   └── sample_images/
 ├── output/
 ├── results/
 ├── screenshots/
-└── presentation/
+└── README.md
 ```
 
-## Execution Environment
-The project is developed and executed using Google Colab with an NVIDIA GPU runtime.
+## Implemented Operations
 
-## Results
-CPU and GPU execution times, processed images, and performance comparisons will be documented here after implementation.
+### 1. Grayscale Conversion
+Converts the original color image into a grayscale image using weighted RGB values.
 
-## Author
-Suvetha K M S
+### 2. Gaussian Blur
+Applies a 3×3 Gaussian filter to reduce noise and smooth the image.
+
+### 3. Sobel Edge Detection
+Detects image edges using horizontal and vertical Sobel gradients.
+
+### 4. CPU vs GPU Performance Comparison
+Compares the execution time of CPU and GPU implementations of Sobel edge detection.
+
+## Performance Results
+
+| Method | Average Execution Time |
+|---|---:|
+| CPU | 4.968667 ms |
+| GPU | 0.019001 ms |
+
+**Measured GPU speedup: 261.50×**
+
+The GPU timing measures kernel execution only and excludes host-to-device and device-to-host memory transfer times. Both implementations produced matching output pixels.
+
+## Output
+The processed grayscale, Gaussian blur, and Sobel images are available in the `output` folder. The performance results and graph are available in the `results` folder.
+
+## Conclusion
+Thus, the project demonstrates how CUDA parallel programming can accelerate image processing operations and improve execution performance using GPU computing.
